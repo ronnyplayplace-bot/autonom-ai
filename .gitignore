@@ -1,0 +1,16 @@
+# Runtime state & logs — never commit these
+var/
+*.log
+
+# Secrets — never, ever commit these
+.env
+.env.*
+*.pem
+*.key
+*credential*
+*cred*.txt
+*token*.txt
+.credentials.json
+
+# OS / editor noise
+.DS_Store
