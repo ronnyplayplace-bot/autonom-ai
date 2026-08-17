@@ -22,12 +22,14 @@ EFFORT_ARG=(); [ -n "${EFFORT:-}" ] && EFFORT_ARG=(--effort "$EFFORT")
 
 # The protocol IS the prompt. The agent reads IDENTITY.md / GOAL.md / memory/
 # itself as its first actions.
-timeout --signal=TERM "$WAKE_TIMEOUT" \
+# GNU timeout: "timeout" on Linux; "gtimeout" from Homebrew coreutils on macOS.
+TIMEOUT_BIN="$(command -v gtimeout || command -v timeout)"
+"$TIMEOUT_BIN" --signal=TERM "$WAKE_TIMEOUT" \
   claude -p "$(cat protocol.md)" \
-    "${MODEL_ARG[@]}" "${EFFORT_ARG[@]}" \
+    ${MODEL_ARG[@]+"${MODEL_ARG[@]}"} ${EFFORT_ARG[@]+"${EFFORT_ARG[@]}"} \
     --allowedTools "Read,Edit,Write,Bash,WebFetch,WebSearch" \
     --max-turns "$MAX_TURNS" \
     --output-format json \
-  >> "$LOG" 2>&1
+  >> "$LOG" 2>&1 </dev/null
 
 echo "SESSION END rc=$? $(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$LOG"
