@@ -31,5 +31,8 @@ TIMEOUT_BIN="$(command -v gtimeout || command -v timeout)"
     --max-turns "$MAX_TURNS" \
     --output-format json \
   >> "$LOG" 2>&1 </dev/null
+RC=$?
 
-echo "SESSION END rc=$? $(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$LOG"
+echo "SESSION END rc=$RC $(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$LOG"
+# Propagate the real exit code so the supervisor can see a failed wake.
+exit "$RC"
